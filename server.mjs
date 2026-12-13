@@ -16,6 +16,7 @@ const app = express();
 
 
 app.disable('x-powered-by');
+app.get('/healthz', (req, res) => res.type('text/plain').send('ok'));
 app.use(
   SECRET,
   express.static('public', {
@@ -109,6 +110,24 @@ server.on('upgrade', (req, socket, head) => {
   }
   socket.destroy();
 });
+
+// منع السقوط: أي خطأ غير متوقع يتسجل ولا يقتل العملية
+process.on('uncaughtException', (e) => console.log('uncaughtException:', e && e.message));
+process.on('unhandledRejection', (e) => console.log('unhandledRejection:', e && e.message));
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
+
+// نبضات للـ WebSocket عشان الاتصال ما يتقطعش وهو ساكت
+setInterval(() => {
+  for (const c of wss.clients) { try { c.ping(); } catch (e) {} }
+}, 25000).unref();
+
+function shutdown() {
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 5000).unref();
+}
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log('proxy listening on http://0.0.0.0:' + PORT);

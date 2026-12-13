@@ -53,6 +53,11 @@ h1{font-family:var(--font-head);font-weight:400;font-size:34px;line-height:1.35;
   background:#121212;border:1px solid var(--line);border-radius:12px;cursor:pointer;
   display:-webkit-box;display:flex;-webkit-flex-direction:column;flex-direction:column;
 }
+.bar:focus-within{border-color:var(--gold-d)}
+.card{transition:border-color .15s,transform .1s}
+.card:hover{border-color:var(--gold-d)}
+.card:active{transform:scale(.98)}
+.bar button{cursor:pointer}
 .card:active{border-color:var(--gold-d)}
 .card .ic{font-size:17px;line-height:1;margin-bottom:8px}
 .card b{font-weight:400;font-size:13.5px;color:#f0f0f0;margin-bottom:3px}
@@ -79,7 +84,7 @@ h1{font-family:var(--font-head);font-weight:400;font-size:34px;line-height:1.35;
     <h1>بروكسي الإنترنت</h1>
     <p class="desc">اكتب لينك أو كلمة بحث، والصفحة تفتح جوه البروكسي — يوتيوب وواتساب ويب شغالين.</p>
     <form class="bar" id="f" autocomplete="off">
-      <input id="q" type="text" inputmode="url" placeholder="لينك موقع أو كلمة بحث" spellcheck="false" autocapitalize="off" autocorrect="off">
+      <input id="q" type="text" autofocus enterkeyhint="go" inputmode="url" placeholder="لينك موقع أو كلمة بحث" spellcheck="false" autocapitalize="off" autocorrect="off">
       <button type="submit">افتح</button>
     </form>
     <p class="status" id="st">بيجهّز البروكسي…</p>
@@ -149,10 +154,14 @@ for (let i = 0; i < cards.length; i++) {
   cards[i].onclick = function () { go(this.getAttribute('data-go')); };
 }
 
-boot().catch(function (e) {
-  console.log('BOOTERR', e && e.stack ? e.stack : e);
-  st.textContent = 'مشكلة في تشغيل البروكسي: ' + (e && e.message ? e.message : e);
-});
+function start(n) {
+  boot().catch(function (e) {
+    console.log('BOOTERR', e && e.stack ? e.stack : e);
+    if (n < 3) { st.textContent = 'بيعيد المحاولة…'; setTimeout(function () { start(n + 1); }, 1500 * (n + 1)); }
+    else st.textContent = 'مشكلة في تشغيل البروكسي: ' + (e && e.message ? e.message : e);
+  });
+}
+start(0);
 </script>
 </body>
 </html>
