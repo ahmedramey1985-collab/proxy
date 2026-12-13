@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0a0a0a">
+<title>بروكسي الإنترنت</title>
+<style>
+@font-face{font-family:'Sultan Display';src:url(assets/SultanDisplay-Regular.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Qatar2022';src:url(assets/Qatar2022Arabic-Bold.woff2) format('woff2');font-display:swap;font-weight:400 900}
+:root{
+  --gold:#d2ae36;
+  --gold-d:#b8942a;
+  --bg:#0a0a0a;
+  --panel:#131313;
+  --line:#262626;
+  --text:#f4f4f4;
+  --muted:#a9a9a9;
+  --font-head:'Sultan Display','Segoe UI',Tahoma,Arial,sans-serif;
+  --font-body:'Qatar2022','Segoe UI',Tahoma,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--font-body);
+  display:-webkit-box;display:flex;-webkit-flex-direction:column;flex-direction:column;min-height:100vh;
+}
+header{
+  background:#000;border-bottom:1px solid #1e1e1e;padding:9px 14px;
+  display:-webkit-box;display:flex;align-items:center;
+}
+#logo{width:30px;height:30px;border-radius:8px;margin-left:9px;background:#000}
+#tool{font-family:var(--font-head);font-size:14px;color:#bdbdbd}
+main{
+  -webkit-flex:1;flex:1;display:-webkit-box;display:flex;
+  -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+  justify-content:center;padding:26px 16px 40px;
+}
+.hero{width:100%;max-width:760px;margin:0 auto;text-align:center}
+.kicker{font-size:12px;color:#8a8a8a;margin:0 0 14px;letter-spacing:.3px}
+h1{font-family:var(--font-head);font-weight:400;font-size:34px;line-height:1.35;margin:0 0 12px;color:var(--gold)}
+.desc{font-size:13.5px;color:var(--muted);line-height:1.9;margin:0 auto 22px;max-width:520px}
+.bar{display:-webkit-box;display:flex;background:var(--panel);border:1px solid #333;border-radius:14px;padding:5px;margin:0 0 8px}
+.bar input{-webkit-flex:1;flex:1;min-width:0;background:transparent;border:0;color:#f4f4f4;font-family:var(--font-body);font-size:14px;padding:0 12px;height:46px;outline:none}
+.bar button{background:var(--gold);color:#150f02;border:0;border-radius:10px;font-family:var(--font-body);font-weight:700;font-size:14px;padding:0 22px;height:46px}
+.status{font-size:11.5px;color:#6f6f6f;min-height:18px;margin:0 0 18px}
+.quick{text-align:right;margin-top:14px}
+.quick h3{font-family:var(--font-head);font-weight:400;font-size:14px;color:#cfcfcf;margin:0 0 10px}
+.cards{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -5px}
+.card{
+  -webkit-flex:1 1 46%;flex:1 1 46%;min-width:130px;margin:5px;padding:12px;
+  background:#121212;border:1px solid var(--line);border-radius:12px;cursor:pointer;
+  display:-webkit-box;display:flex;-webkit-flex-direction:column;flex-direction:column;
+}
+.card:active{border-color:var(--gold-d)}
+.card .ic{font-size:17px;line-height:1;margin-bottom:8px}
+.card b{font-weight:400;font-size:13.5px;color:#f0f0f0;margin-bottom:3px}
+.card i{font-style:normal;font-size:11px;color:#7d7d7d;line-height:1.6}
+.credit{
+  position:fixed;bottom:14px;left:0;right:0;text-align:center;
+  font-size:12.5px;color:#7a7a7a;letter-spacing:.2px;
+}
+.credit b{color:var(--gold);font-weight:400}
+@media (min-width:700px){
+  h1{font-size:40px}
+  .card{-webkit-flex:1 1 22%;flex:1 1 22%}
+}
+</style>
+</head>
+<body>
+<header>
+  <img id="logo" src="assets/logo.png" alt="">
+  <span id="tool">بروكسي</span>
+</header>
+<main>
+  <div class="hero">
+    <p class="kicker">استخدام شخصي · مجاني بالكامل</p>
+    <h1>بروكسي الإنترنت</h1>
+    <p class="desc">اكتب لينك أو كلمة بحث، والصفحة تفتح جوه البروكسي — يوتيوب وواتساب ويب شغالين.</p>
+    <form class="bar" id="f" autocomplete="off">
+      <input id="q" type="text" inputmode="url" placeholder="لينك موقع أو كلمة بحث" spellcheck="false" autocapitalize="off" autocorrect="off">
+      <button type="submit">افتح</button>
+    </form>
+    <p class="status" id="st">بيجهّز البروكسي…</p>
+    <div class="quick">
+      <h3>روابط سريعة</h3>
+      <div class="cards">
+        <div class="card" data-go="https://www.youtube.com/"><span class="ic" style="color:#ff4d4d">&#9654;</span><b>يوتيوب</b><i>YouTube</i></div>
+        <div class="card" data-go="https://www.swisstransfer.com/"><span class="ic" style="color:#d2ae36">&#8593;</span><b>نقل الملفات</b><i>مشاركة ملفات سريعة بين الأجهزة</i></div>
+        <div class="card" data-go="https://web.whatsapp.com/"><span class="ic" style="color:#39c07a">&#128172;</span><b>واتساب ويب</b><i>WhatsApp Web</i></div>
+        <div class="card" data-go="https://qureo-solver.surge.sh/"><span class="ic" style="color:#d2ae36">&#9670;</span><b>أداة الحل</b><i>Qureo Solver</i></div>
+      </div>
+    </div>
+  </div>
+</main>
+<div class="credit">تم تطوير البروكسي بواسطة <b>أحمد رامي</b></div>
+
+<script src="uv/uv.bundle.js"></script>
+<script src="uv/uv.config.js"></script>
+<script type="module">
+import { BareMuxConnection } from './baremux/index.mjs';
+
+const st = document.getElementById('st');
+let ready = false;
+
+function norm(u) {
+  u = String(u || '').replace(/^\s+|\s+$/g, '');
+  if (!u) return '';
+  if (/^(https?:)?\/\//i.test(u)) return u.replace(/^\/\//i, 'https://');
+  if (/^[a-z0-9]([a-z0-9\-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9\-]*[a-z0-9])?)+([:\/?#].*)?$/i.test(u)) return 'https://' + u;
+  return 'https://www.bing.com/search?q=' + encodeURIComponent(u);
+}
+
+function go(u) {
+  u = norm(u);
+  if (!u) return;
+  st.textContent = 'بيفتح…';
+  const url = __uv$config.prefix + __uv$config.encodeUrl(u);
+  if (ready) { location.href = url; return; }
+  boot().then(function () { location.href = url; }).catch(function (e) { st.textContent = 'مشكلة: ' + e.message; });
+}
+
+async function boot() {
+  if (ready) return;
+  st.textContent = 'بيجهّز البروكسي…';
+  const base = location.pathname.replace(/\/+$/, '');
+  const conn = new BareMuxConnection(new URL('baremux/worker.js', location.href).href);
+  const wsProto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  await conn.setTransport(new URL('transport/index.mjs', location.href).href, [{ wisp: wsProto + '//' + location.host + base + '/wisp/' }]);
+  await navigator.serviceWorker.register('sw.js', { scope: './' });
+  await navigator.serviceWorker.ready;
+  if (!navigator.serviceWorker.controller && !sessionStorage.getItem('pxr')) {
+    sessionStorage.setItem('pxr', '1');
+    location.reload();
+    return;
+  }
+  ready = true;
+  st.textContent = 'جاهز';
+}
+
+document.getElementById('f').onsubmit = function (e) {
+  if (e && e.preventDefault) e.preventDefault();
+  go(document.getElementById('q').value);
+  return false;
+};
+const cards = document.querySelectorAll('.card');
+for (let i = 0; i < cards.length; i++) {
+  cards[i].onclick = function () { go(this.getAttribute('data-go')); };
+}
+
+boot().catch(function (e) {
+  console.log('BOOTERR', e && e.stack ? e.stack : e);
+  st.textContent = 'مشكلة في تشغيل البروكسي: ' + (e && e.message ? e.message : e);
+});
+</script>
+</body>
+</html>
